@@ -69,11 +69,26 @@ REDIRECTS = {
     "/young-coconuts-vs-mature-coconuts/": "/blog/",
 }
 
+# Formspark form endpoints (dashboard.formspark.io) per page. Notification recipients are set in Formspark.
+FORMSPARK = {
+    "/": "jwk1oYBuR",          # Website - Home quote
+    "/events/": "Ch90BG2fM",   # Website - Events quote -> events@
+    "/resale/": "7VTcqVlJq",   # Website - Resale enquiry -> sales@
+    "/contact/": "5a7GIhuMu",  # Website - Contact (general) -> events@
+}
+# Contact page: the "Contact reason" dropdown picks which Formspark form (and inbox) gets the enquiry
+CONTACT_ROUTES = {
+    "I have an event": ("event", FORMSPARK["/events/"]),
+    "I want to sell your product": ("resale", FORMSPARK["/resale/"]),
+    "General Enquiry": ("", FORMSPARK["/contact/"]),
+}
+
 SITE_CSS = """html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 *,*::before,*::after{box-sizing:border-box}
 body{-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+[hidden]{display:none!important}
 .tbc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
 .tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
@@ -92,10 +107,10 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 """
 
 SITE_JS = """(function(){
-  // form status message after send.php redirects back with ?sent=1 or ?error=1
+  // form status message after Formspark redirects back with ?sent=1 or ?error=1
   var q = new URLSearchParams(location.search);
   if (q.has('sent') || q.has('error')) {
-    var f = document.querySelector('form[action="/send.php"]');
+    var f = document.getElementById('quote-form');
     if (f) {
       var p = document.createElement('p');
       p.className = 'tbc-note ' + (q.has('sent') ? 'ok' : 'err');
@@ -106,6 +121,23 @@ SITE_JS = """(function(){
       f.insertBefore(p, f.firstChild);
       f.scrollIntoView({block: 'start'});
     }
+  }
+  // Contact page: show the fields for the chosen reason and send to the matching inbox
+  var reason = document.querySelector('#quote-form select[name="contact_reason"]');
+  if (reason) {
+    var form = reason.form, routes = __ROUTES__;
+    var subject = form.querySelector('input[name="_email.subject"]');
+    function sync(){
+      var r = routes[reason.value] || ['', routes['General Enquiry'][1]];
+      form.querySelectorAll('[data-section]').forEach(function(el){
+        var on = el.getAttribute('data-section') === r[0];
+        el.hidden = !on;
+        el.querySelectorAll('input,select,textarea').forEach(function(i){ i.disabled = !on; });
+      });
+      form.action = 'https://submit-form.com/' + r[1];
+      if (subject) subject.value = 'New enquiry: Contact Us' + (reason.value ? ' (' + reason.value + ')' : '');
+    }
+    reason.addEventListener('change', sync); sync();
   }
   // FAQ search
   var s = document.querySelector('form[role="search"]');
@@ -133,48 +165,8 @@ SITE_JS = """(function(){
     input.addEventListener('input', run);
   }
 })();
-""".replace("__TO__", EMAIL)
+""".replace("__TO__", EMAIL).replace("__ROUTES__", json.dumps({k: list(v) for k, v in CONTACT_ROUTES.items()}))
 
-SEND_PHP = r"""<?php
-// Sends the website enquiry forms to the inbox below.
-$to = '__TO__';
-$from = 'noreply@thebrandedcoconut.com.au'; // must be an address on this domain
-
-function back($q) {
-  $ref = isset($_SERVER['HTTP_REFERER']) ? parse_url($_SERVER['HTTP_REFERER'], PHP_URL_PATH) : '/';
-  if (!$ref || $ref[0] !== '/') $ref = '/';
-  header('Location: ' . $ref . '?' . $q . '#quote-form', true, 303);
-  exit;
-}
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /', true, 303); exit; }
-if (!empty($_POST['website'])) back('sent=1');            // spam trap filled in: pretend success
-
-$form = isset($_POST['form_name']) ? substr(strip_tags($_POST['form_name']), 0, 80) : 'Website';
-$email = isset($_POST['email']) ? trim($_POST['email']) : '';
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) back('error=1');
-
-$lines = [];
-foreach ($_POST as $k => $v) {
-  if (in_array($k, ['website', 'form_name'], true)) continue;
-  if (is_array($v)) $v = implode(', ', $v);
-  $v = trim(strip_tags((string)$v));
-  if ($v === '') continue;
-  $label = ucfirst(str_replace('_', ' ', preg_replace('/[^a-z0-9_]/i', '', $k)));
-  $lines[] = $label . ': ' . $v;
-}
-$first = isset($_POST['first_name']) ? $_POST['first_name'] : '';
-$last = isset($_POST['last_name']) ? $_POST['last_name'] : '';
-$name = trim(preg_replace('/[\r\n]+/', ' ', strip_tags($first . ' ' . $last)));
-$subject = 'New enquiry: ' . $form . ($name ? ' from ' . $name : '');
-$body = implode("\n", $lines) . "\n\nSent from " . ($_SERVER['HTTP_REFERER'] ?? 'the website');
-$headers = 'From: The Branded Coconut <' . $from . ">\r\n"
-         . 'Reply-To: ' . $email . "\r\n"
-         . "Content-Type: text/plain; charset=UTF-8\r\n";
-
-if (mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . $from)) back('sent=1');
-back('error=1');
-""".replace("__TO__", EMAIL)
 
 
 def page_url(fname):
@@ -196,11 +188,13 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "_", t.lower()).strip("_")[:40]
 
 
-def fix_forms(soup, title):
+def fix_forms(soup, title, path):
+    if path == "/":
+        title = "Home page"
     for i, form in enumerate(soup.find_all("form")):
         if form.get("role") == "search":
             continue
-        form["action"] = "/send.php"
+        form["action"] = "https://submit-form.com/" + FORMSPARK[path]
         form["method"] = "post"
         form["id"] = "quote-form"
         used = set()
@@ -220,12 +214,25 @@ def fix_forms(soup, title):
                 n = f"{base}_{k}"; k += 1
             used.add(n)
             el["name"] = n
-        hidden = soup.new_tag("input", attrs={"type": "hidden", "name": "form_name", "value": title})
+        # contact page: tag the event / resale field groups so site.js can show the right one
+        section = ""
+        for el in form.find_all(["p", "label"], recursive=False):
+            if el.name == "p":
+                t = el.get_text(" ", strip=True).lower()
+                section = "event" if "event" in t else "resale" if "sell" in t else ""
+            if section:
+                el["data-section"] = section
+        page = DOMAIN + path
+        fields = [("form_name", title), ("_email.subject", "New enquiry: " + title),
+                  ("_email.from", "The Branded Coconut website"),
+                  ("_redirect", page + "?sent=1#quote-form"), ("_error", page + "?error=1#quote-form"),
+                  ("_append", "false")]
         hp = soup.new_tag("label", attrs={"class": "tbc-hp", "aria-hidden": "true"})
         hp.string = "Leave this empty "
-        hp.append(soup.new_tag("input", attrs={"type": "text", "name": "website", "tabindex": "-1", "autocomplete": "off"}))
+        hp.append(soup.new_tag("input", attrs={"type": "text", "name": "_honeypot", "tabindex": "-1", "autocomplete": "off"}))
         form.insert(0, hp)
-        form.insert(0, hidden)
+        for n, v in reversed(fields):
+            form.insert(0, soup.new_tag("input", attrs={"type": "hidden", "name": n, "value": v}))
 
 
 def lazy_images(soup):
@@ -294,7 +301,6 @@ def main():
     logo.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"))
     open(os.path.join(OUT, "assets", "site.css"), "w").write(SITE_CSS)
     open(os.path.join(OUT, "assets", "site.js"), "w").write(SITE_JS)
-    open(os.path.join(OUT, "send.php"), "w").write(SEND_PHP)
     # files copied to the site root as-is (e.g. Google Search Console verification)
     static = os.path.join(ROOT, "tools", "static")
     for f in os.listdir(static):
@@ -310,7 +316,7 @@ def main():
         helmet, body = split_dc(open(os.path.join(SRC, fname)).read())
         helmet, body = rewrite_links(helmet), rewrite_links(body)
         soup = BeautifulSoup(body, "html.parser")
-        fix_forms(soup, title.split(" | ")[0])
+        fix_forms(soup, title.split(" | ")[0], path)
         lazy_images(soup)
         body = str(soup)
         html = build_page(fname, path, title, desc, helmet, body, ld if path == "/" else "")
