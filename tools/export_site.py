@@ -333,7 +333,7 @@ def main():
 <a class="cp" href="/" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 6px; background: #4E6A47; color: #FBF8EF; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Back to home</a>
 </section>'''
     footer = re.sub(r'^<div aria-hidden="true" style="position: relative; z-index: 1; margin: -1px 0; background: linear-gradient\(#[0-9A-Fa-f]{6}', '<div aria-hidden="true" style="position: relative; z-index: 1; margin: -1px 0; background: linear-gradient(#FBF8EF', footer)
-    header = header.replace(' aria-current="page"', "").replace("color: #F1D687; text-decoration: none; padding: 12px 0\">Contact", "color: #FBF8EF; text-decoration: none; padding: 12px 0\">Contact")
+    header = header.replace('href="#quote"', 'href="/contact/#quote"').replace(' aria-current="page"', "").replace("color: #F1D687; text-decoration: none; padding: 12px 0\">Contact", "color: #FBF8EF; text-decoration: none; padding: 12px 0\">Contact")
     html = build_page("404", "/404.html", "Page not found | The Branded Coconut", "This page could not be found.", contact_helmet, header + msg + footer)
     html = html.replace('<link rel="canonical" href="https://thebrandedcoconut.com.au/404.html">\n', '<meta name="robots" content="noindex">\n')
     open(os.path.join(OUT, "404.html"), "w").write(html)
