@@ -1,8 +1,8 @@
 (function(){
-  // form status message after send.php redirects back with ?sent=1 or ?error=1
+  // form status message after Formspark redirects back with ?sent=1 or ?error=1
   var q = new URLSearchParams(location.search);
   if (q.has('sent') || q.has('error')) {
-    var f = document.querySelector('form[action="/send.php"]');
+    var f = document.getElementById('quote-form');
     if (f) {
       var p = document.createElement('p');
       p.className = 'tbc-note ' + (q.has('sent') ? 'ok' : 'err');
@@ -13,6 +13,23 @@
       f.insertBefore(p, f.firstChild);
       f.scrollIntoView({block: 'start'});
     }
+  }
+  // Contact page: show the fields for the chosen reason and send to the matching inbox
+  var reason = document.querySelector('#quote-form select[name="contact_reason"]');
+  if (reason) {
+    var form = reason.form, routes = {"I have an event": ["event", "Ch90BG2fM"], "I want to sell your product": ["resale", "7VTcqVlJq"], "General Enquiry": ["", "5a7GIhuMu"]};
+    var subject = form.querySelector('input[name="_email.subject"]');
+    function sync(){
+      var r = routes[reason.value] || ['', routes['General Enquiry'][1]];
+      form.querySelectorAll('[data-section]').forEach(function(el){
+        var on = el.getAttribute('data-section') === r[0];
+        el.hidden = !on;
+        el.querySelectorAll('input,select,textarea').forEach(function(i){ i.disabled = !on; });
+      });
+      form.action = 'https://submit-form.com/' + r[1];
+      if (subject) subject.value = 'New enquiry: Contact Us' + (reason.value ? ' (' + reason.value + ')' : '');
+    }
+    reason.addEventListener('change', sync); sync();
   }
   // FAQ search
   var s = document.querySelector('form[role="search"]');
