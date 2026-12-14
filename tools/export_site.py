@@ -93,6 +93,11 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
 .tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
 .tbc-burger{display:none}
+.tbc-shade{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;border-radius:inherit}
+.tbc-shade::before{content:"";position:absolute;top:0;right:0;width:min(75%,1000px);height:min(100%,750px);background:url(/assets/img/leaf-shadow.webp) right top/contain no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 110px);mask-image:linear-gradient(transparent,#000 110px)}
+.tbc-shade.left::before{right:auto;left:0;transform:scaleX(-1)}
+.tbc-shade.green::before{opacity:.7}.tbc-shade.brown::before{opacity:.95}.tbc-shade.yellow::before{opacity:.2}
+@media (max-width: 760px){.tbc-shade::before{width:100%;height:min(100%,420px)}}
 [id]{scroll-margin-top:96px}
 @media (max-width: 760px){[id]{scroll-margin-top:66px}}
 .tbc-empty{display:none;margin:24px 0 0;text-align:center;font-size:17px}
@@ -115,6 +120,28 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 """
 
 SITE_JS = """(function(){
+  // soft palm-leaf shadow on green, brown and yellow sections, alternating sides
+  (function(){
+    var kinds = {'rgb(52, 73, 47)': 'green', 'rgb(46, 36, 26)': 'brown', 'rgb(241, 214, 135)': 'yellow'};
+    var minW = Math.min(500, innerWidth * 0.85), n = location.pathname.length % 2;
+    document.querySelectorAll('section, footer, div').forEach(function(el){
+      if (el.className === 'tbc-shade' || el.closest('header') || el.querySelector(':scope > .tbc-shade')) return;
+      var tag = el.tagName;
+      if (tag === 'A' || tag === 'BUTTON' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'FORM') return;
+      var cs = getComputedStyle(el), kind = kinds[cs.backgroundColor];
+      if (cs.backgroundImage.indexOf('linear-gradient(rgb(52, 73, 47)') === 0) kind = 'green';
+      else if (cs.backgroundImage !== 'none') kind = null;
+      if (!kind) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < minW || r.height < 150) return;
+      if (cs.position === 'static') el.style.position = 'relative';
+      el.style.isolation = 'isolate';
+      var d = document.createElement('div');
+      d.className = 'tbc-shade ' + kind + (n++ % 2 ? ' left' : '');
+      d.setAttribute('aria-hidden', 'true');
+      el.insertBefore(d, el.firstChild);
+    });
+  })();
   // same-page links scroll without adding #section to the address bar
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -388,6 +415,7 @@ def main():
     variants = {}
     for f in IMAGES.values():
         variants[f] = make_webps(f)
+    shutil.copy(os.path.join(IMG_SRC, "leaf-shadow.webp"), os.path.join(OUT, "assets", "img", "leaf-shadow.webp"))
     for f in ("sydney-harbour-branded-coconuts.jpg", "is-coconut-a-nut.jpg", "logo.jpg"):  # og:image, JSON-LD
         shutil.copy(os.path.join(IMG_SRC, f), os.path.join(OUT, "assets", "img", f))
     shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"), os.path.join(OUT, "assets", "fonts"),

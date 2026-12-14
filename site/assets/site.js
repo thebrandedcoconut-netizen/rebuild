@@ -1,4 +1,26 @@
 (function(){
+  // soft palm-leaf shadow on green, brown and yellow sections, alternating sides
+  (function(){
+    var kinds = {'rgb(52, 73, 47)': 'green', 'rgb(46, 36, 26)': 'brown', 'rgb(241, 214, 135)': 'yellow'};
+    var minW = Math.min(500, innerWidth * 0.85), n = location.pathname.length % 2;
+    document.querySelectorAll('section, footer, div').forEach(function(el){
+      if (el.className === 'tbc-shade' || el.closest('header') || el.querySelector(':scope > .tbc-shade')) return;
+      var tag = el.tagName;
+      if (tag === 'A' || tag === 'BUTTON' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'FORM') return;
+      var cs = getComputedStyle(el), kind = kinds[cs.backgroundColor];
+      if (cs.backgroundImage.indexOf('linear-gradient(rgb(52, 73, 47)') === 0) kind = 'green';
+      else if (cs.backgroundImage !== 'none') kind = null;
+      if (!kind) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < minW || r.height < 150) return;
+      if (cs.position === 'static') el.style.position = 'relative';
+      el.style.isolation = 'isolate';
+      var d = document.createElement('div');
+      d.className = 'tbc-shade ' + kind + (n++ % 2 ? ' left' : '');
+      d.setAttribute('aria-hidden', 'true');
+      el.insertBefore(d, el.firstChild);
+    });
+  })();
   // same-page links scroll without adding #section to the address bar
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href^="#"]');
