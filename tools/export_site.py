@@ -244,6 +244,11 @@ def lazy_images(soup):
         im["loading"] = "lazy"
 
 
+def asset_version():
+    import hashlib
+    return hashlib.md5((SITE_CSS + SITE_JS).encode()).hexdigest()[:8]
+
+
 def build_page(fname, path, title, desc, helmet, body, extra_head=""):
     url = DOMAIN + path
     og_img = DOMAIN + "/assets/img/sydney-harbour-branded-coconuts.jpg"
@@ -273,11 +278,11 @@ def build_page(fname, path, title, desc, helmet, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {helmet.strip()}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={asset_version()}">
 {extra_head}</head>
 <body>
 {body.strip()}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={asset_version()}" defer></script>
 </body>
 </html>
 '''
