@@ -1,4 +1,19 @@
 (function(){
+  // same-page links scroll without adding #section to the address bar
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1));
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+  // /get-a-quote/ opens the contact page at the form
+  if (location.pathname.indexOf('/get-a-quote') === 0 && !location.hash) {
+    var qf = document.getElementById('quote-form');
+    if (qf) window.addEventListener('load', function(){ qf.scrollIntoView({block: 'start'}); });
+  }
   // mobile menu button
   var hdr = document.querySelector('header'), nav = hdr && hdr.querySelector('nav');
   if (nav) {

@@ -93,8 +93,8 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
 .tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
 .tbc-burger{display:none}
-#quote-form{scroll-margin-top:100px}
-@media (max-width: 760px){#quote-form{scroll-margin-top:70px}}
+[id]{scroll-margin-top:96px}
+@media (max-width: 760px){[id]{scroll-margin-top:66px}}
 .tbc-empty{display:none;margin:24px 0 0;text-align:center;font-size:17px}
 @media (max-width: 760px){
  header>div{padding:8px 14px!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:0 8px!important}
@@ -115,6 +115,21 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 """
 
 SITE_JS = """(function(){
+  // same-page links scroll without adding #section to the address bar
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1));
+    var el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+  // /get-a-quote/ opens the contact page at the form
+  if (location.pathname.indexOf('/get-a-quote') === 0 && !location.hash) {
+    var qf = document.getElementById('quote-form');
+    if (qf) window.addEventListener('load', function(){ qf.scrollIntoView({block: 'start'}); });
+  }
   // mobile menu button
   var hdr = document.querySelector('header'), nav = hdr && hdr.querySelector('nav');
   if (nav) {
@@ -248,7 +263,7 @@ def fix_forms(soup, title, path):
         page = DOMAIN + path
         fields = [("form_name", title), ("_email.subject", "New enquiry: " + title),
                   ("_email.from", "The Branded Coconut website"),
-                  ("_redirect", page + "?sent=1#quote-form"), ("_error", page + "?error=1#quote-form"),
+                  ("_redirect", page + "?sent=1"), ("_error", page + "?error=1"),
                   ("_append", "false")]
         hp = soup.new_tag("label", attrs={"class": "tbc-hp", "aria-hidden": "true"})
         hp.string = "Leave this empty "
@@ -370,6 +385,20 @@ def main():
     html = build_page("404", "/404.html", "Page not found | The Branded Coconut", "This page could not be found.", contact_helmet, header + msg + footer)
     html = html.replace('<link rel="canonical" href="https://thebrandedcoconut.com.au/404.html">\n', '<meta name="robots" content="noindex">\n')
     open(os.path.join(OUT, "404.html"), "w").write(html)
+
+    # /get-a-quote/ shows the contact page and scrolls to its form (canonical stays /contact/)
+    d = os.path.join(OUT, "get-a-quote")
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w").write(open(os.path.join(OUT, "contact", "index.html")).read())
+    # quote links on other pages go to the clean /get-a-quote/ URL
+    for root, _, files in os.walk(OUT):
+        for fn in files:
+            if fn.endswith(".html"):
+                fp = os.path.join(root, fn)
+                h = open(fp).read()
+                h2 = h.replace('href="/contact/#quote-form"', 'href="/get-a-quote/"').replace('href="/#enquire-c2"', 'href="/get-a-quote/"')
+                if h2 != h:
+                    open(fp, "w").write(h2)
 
     # sitemap + robots
     urls = "".join(f"<url><loc>{DOMAIN}{p}</loc></url>\n" for p, _, _ in PAGES.values())
