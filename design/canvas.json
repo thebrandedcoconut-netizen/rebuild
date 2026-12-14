@@ -4,7 +4,7 @@
   "boards": {
     "About.dc.html": {
       "expand": "fill",
-      "h": 4800,
+      "h": 4420,
       "is_interactive": true,
       "title": "About Us",
       "w": 1440,
