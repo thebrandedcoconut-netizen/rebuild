@@ -29,8 +29,6 @@ PAGES = {
         "Tips, facts and inspiration about fresh coconuts for hotels, restaurants, cafes and event planners."),
     "BlogIsCoconutANut.dc.html": ("/is-coconut-a-nut/", "Is Coconut a Nut, Fruit, or Seed? The Real Answer | The Branded Coconut",
         "Is coconut a nut or a fruit? Discover the science-backed answer, allergy facts, and nutrition breakdown in our full guide."),
-    "BlogYoungVsMature.dc.html": ("/young-coconuts-vs-mature-coconuts/", "Young Coconuts vs Mature Coconuts, What's the Difference? | The Branded Coconut",
-        "Young coconuts hold more water and softer flesh than the brown coconuts most people picture. Here is why that matters on a drinks list."),
     "Contact.dc.html": ("/contact/", "Contact Us | The Branded Coconut",
         "Get in touch about event branding, ongoing coconut supply or a general enquiry. Call +61 489 239 182 or email events@thebrandedcoconut.com.au."),
     "FAQ.dc.html": ("/faq/", "Coconut FAQs | The Branded Coconut",
@@ -68,6 +66,7 @@ REDIRECTS = {
     "/home/": "/",
     "/privacy-policy/": "/privacy/",
     "/terms-and-conditions/": "/terms/",
+    "/young-coconuts-vs-mature-coconuts/": "/blog/",
 }
 
 SITE_CSS = """html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}

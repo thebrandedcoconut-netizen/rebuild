@@ -13,7 +13,7 @@
     },
     "Blog.dc.html": {
       "expand": "fill",
-      "h": 3390,
+      "h": 2630,
       "is_interactive": true,
       "title": "Blog",
       "w": 1440,
@@ -27,15 +27,6 @@
       "title": "Blog post — Is Coconut a Nut?",
       "w": 1440,
       "x": 13680,
-      "y": 0
-    },
-    "BlogYoungVsMature.dc.html": {
-      "expand": "fill",
-      "h": 2980,
-      "is_interactive": true,
-      "title": "Blog post — Young vs Mature Coconuts",
-      "w": 1440,
-      "x": 15200,
       "y": 0
     },
     "Contact.dc.html": {
@@ -118,7 +109,6 @@
     "About.dc.html",
     "Blog.dc.html",
     "BlogIsCoconutANut.dc.html",
-    "BlogYoungVsMature.dc.html",
     "Contact.dc.html",
     "FAQ.dc.html",
     "Privacy.dc.html",
