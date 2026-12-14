@@ -1,4 +1,18 @@
 (function(){
+  // mobile menu button
+  var hdr = document.querySelector('header'), nav = hdr && hdr.querySelector('nav');
+  if (nav) {
+    nav.id = 'tbc-nav';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tbc-burger';
+    b.setAttribute('aria-label', 'Menu'); b.setAttribute('aria-controls', 'tbc-nav'); b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span></span><span></span><span></span>';
+    nav.parentNode.appendChild(b);
+    function setOpen(on){ hdr.classList.toggle('tbc-open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    b.addEventListener('click', function(){ setOpen(!hdr.classList.contains('tbc-open')); });
+    nav.addEventListener('click', function(e){ if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+  }
   // form status message after Formspark redirects back with ?sent=1 or ?error=1
   var q = new URLSearchParams(location.search);
   if (q.has('sent') || q.has('error')) {

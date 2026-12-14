@@ -92,21 +92,41 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .tbc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
 .tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
+.tbc-burger{display:none}
 .tbc-empty{display:none;margin:24px 0 0;text-align:center;font-size:17px}
 @media (max-width: 760px){
- header>div{padding:8px 16px 0!important;justify-content:space-between!important;gap:6px 12px!important}
+ header>div{padding:8px 14px!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:0 8px!important}
  header>div>a[aria-label] img{width:38px!important;height:38px!important}
- header>div>a[aria-label]{gap:10px!important}
- header>div>a[aria-label] span{font-size:16px!important}
- header>div>a.cy{min-height:38px!important;padding:0 12px!important;font-size:11px!important;letter-spacing:.06em!important}
- header nav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;gap:0 20px!important;font-size:12px!important}
- header nav::-webkit-scrollbar{display:none}
- header nav a{white-space:nowrap;padding:10px 0 12px!important}
+ header>div>a[aria-label]{gap:8px!important}
+ header>div>a[aria-label] span{font-size:15px!important}
+ header>div>a.cy{margin-left:auto;min-height:38px!important;padding:0 10px!important;font-size:11px!important;letter-spacing:.05em!important}
+ .tbc-burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:38px;padding:0;border:1.5px solid rgba(251,248,239,.55);border-radius:6px;background:none;cursor:pointer}
+ .tbc-burger span{display:block;width:18px;height:1.5px;background:#FBF8EF;transition:transform .25s,opacity .25s}
+ header.tbc-open .tbc-burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+ header.tbc-open .tbc-burger span:nth-child(2){opacity:0}
+ header.tbc-open .tbc-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+ header nav{display:none!important;order:3;flex:1 1 100%!important;flex-direction:column;align-items:stretch;gap:0!important;margin-top:8px;font-size:13px!important}
+ header.tbc-open nav{display:flex!important}
+ header nav a{padding:14px 0!important;border-top:1px solid rgba(251,248,239,.14)}
 }
 @media (max-width: 370px){header>div>a[aria-label] span{display:none}}
 """
 
 SITE_JS = """(function(){
+  // mobile menu button
+  var hdr = document.querySelector('header'), nav = hdr && hdr.querySelector('nav');
+  if (nav) {
+    nav.id = 'tbc-nav';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tbc-burger';
+    b.setAttribute('aria-label', 'Menu'); b.setAttribute('aria-controls', 'tbc-nav'); b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span></span><span></span><span></span>';
+    nav.parentNode.appendChild(b);
+    function setOpen(on){ hdr.classList.toggle('tbc-open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+    b.addEventListener('click', function(){ setOpen(!hdr.classList.contains('tbc-open')); });
+    nav.addEventListener('click', function(e){ if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+  }
   // form status message after Formspark redirects back with ?sent=1 or ?error=1
   var q = new URLSearchParams(location.search);
   if (q.has('sent') || q.has('error')) {
