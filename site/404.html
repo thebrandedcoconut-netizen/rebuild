@@ -16,9 +16,41 @@
 <meta name="theme-color" content="#34492F">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/BodoniModa.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/BodoniModa-Italic.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Quicksand';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/Quicksand.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+[hidden]{display:none!important}
+.tbc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
+.tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
+.tbc-burger{display:none}
+[id]{scroll-margin-top:96px}
+@media (max-width: 760px){[id]{scroll-margin-top:66px}}
+.tbc-empty{display:none;margin:24px 0 0;text-align:center;font-size:17px}
+@media (max-width: 760px){
+ header>div{padding:8px 14px!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:0 8px!important}
+ header>div>a[aria-label] img{width:38px!important;height:38px!important}
+ header>div>a[aria-label]{gap:8px!important}
+ header>div>a[aria-label] span{font-size:15px!important}
+ header>div>a.cy{margin-left:auto;min-height:38px!important;padding:0 10px!important;font-size:11px!important;letter-spacing:.05em!important}
+ .tbc-burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:38px;padding:0;border:1.5px solid rgba(251,248,239,.55);border-radius:6px;background:none;cursor:pointer}
+ .tbc-burger span{display:block;width:18px;height:1.5px;background:#FBF8EF;transition:transform .25s,opacity .25s}
+ header.tbc-open .tbc-burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+ header.tbc-open .tbc-burger span:nth-child(2){opacity:0}
+ header.tbc-open .tbc-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+ header nav{display:none!important;order:3;flex:1 1 100%!important;flex-direction:column;align-items:stretch;gap:0!important;margin-top:8px;font-size:13px!important}
+ header.tbc-open nav{display:flex!important}
+ header nav a{padding:14px 0!important;border-top:1px solid rgba(251,248,239,.14)}
+}
+@media (max-width: 370px){header>div>a[aria-label] span{display:none}}
+</style>
 <style>
 body{margin:0;background:#F2EAD8}
 a{color:#5A4634}a:hover{color:#3B2E22}
@@ -39,13 +71,12 @@ input,select,textarea,button{font:inherit}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;gap:16px}@media (max-width: 800px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}}
 .t{border-collapse:separate;border-spacing:0;overflow:clip}.t tbody tr:nth-child(odd) td,.t tbody tr:nth-child(odd) th{background:#F2EAD8}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=523a3a63">
 </head>
 <body>
 <header style="position: sticky; top: 0; z-index: 10; background: #34492F">
 <div style="max-width: 1320px; margin: 0 auto; padding: 10px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px">
 <a aria-label="The Branded Coconut, home" href="/" style="flex: 0 0 auto; display: flex; align-items: center; gap: 14px; color: #FBF8EF; text-decoration: none">
-<img alt="" decoding="async" src="/assets/img/logo.jpg" style="width: 60px; height: 60px; border-radius: 50%; background: #FFFFFF; padding: 2px; box-sizing: border-box; object-fit: cover; display: block"/>
+<img alt="" decoding="async" src="/assets/img/logo-360.webp" srcset="/assets/img/logo-240.webp 240w, /assets/img/logo-360.webp 360w" sizes="(max-width: 760px) 10vw, 60px" style="width: 60px; height: 60px; border-radius: 50%; background: #FFFFFF; padding: 2px; box-sizing: border-box; object-fit: cover; display: block"/>
 <span style="font-family: 'Bodoni Moda', serif; font-size: 24px; line-height: 1; white-space: nowrap">The Branded <i style="color: #F1D687">Coconut</i></span>
 </a>
 <nav aria-label="Main" style="flex: 1 1 520px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">
@@ -67,7 +98,7 @@ input,select,textarea,button{font:inherit}
 <footer style="padding: 72px clamp(20px, 4vw, 56px) 32px; overflow: hidden">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
 <div style="flex: 1 1 280px; max-width: 360px">
-<img alt="The Branded Coconut logo" decoding="async" loading="lazy" src="/assets/img/logo.jpg" style="width: 96px; height: 96px; border-radius: 50%; background: #FFFFFF; padding: 3px; box-sizing: border-box; object-fit: cover; display: block"/>
+<img alt="The Branded Coconut logo" decoding="async" loading="lazy" src="/assets/img/logo-360.webp" srcset="/assets/img/logo-240.webp 240w, /assets/img/logo-360.webp 360w" sizes="(max-width: 760px) 25vw, 96px" style="width: 96px; height: 96px; border-radius: 50%; background: #FFFFFF; padding: 3px; box-sizing: border-box; object-fit: cover; display: block"/>
 <p style="margin: 22px 0 10px; font-family: 'Bodoni Moda', serif; font-size: 26px; color: #FBF8EF">Your Brand. <i style="color: #F1D687">Our Coconut.</i></p>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #E7DECB">Custom branded fresh coconuts for hotels, restaurants and events.</p>
 </div>

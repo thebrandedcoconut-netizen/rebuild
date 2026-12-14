@@ -277,7 +277,7 @@ def lazy_images(soup):
     top = soup.find(id="top") or soup.find("section")
     for im in soup.find_all("img"):
         im["decoding"] = "async"
-        if im.find_parent("header") or (top and top in im.parents):
+        if im.find_parent("header") or (top and top in im.parents and not im.find_parent(attrs={"aria-hidden": "true"})):
             continue
         im["loading"] = "lazy"
 
@@ -313,10 +313,10 @@ def build_page(fname, path, title, desc, helmet, body, extra_head=""):
 <meta name="theme-color" content="#34492F">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{helmet.strip()}
-<link rel="stylesheet" href="/assets/site.css?v={asset_version()}">
+<link rel="preload" href="/assets/fonts/Quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<style>{FONTS_CSS}{SITE_CSS}</style>
+{strip_google_fonts(helmet).strip()}
 {extra_head}</head>
 <body>
 {body.strip()}
@@ -325,6 +325,54 @@ def build_page(fname, path, title, desc, helmet, body, extra_head=""):
 </html>
 '''
     return head
+
+
+FONTS_CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "fonts.css")).read()
+
+
+def strip_google_fonts(helmet):
+    return re.sub(r'<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>\s*', '', helmet)
+
+
+IMG_WIDTHS = [240, 360, 480, 720, 960, 1280, 1600, 1920]
+IMG_SIZES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "img_sizes.json")))
+
+
+def make_webps(name):
+    im = Image.open(os.path.join(IMG_SRC, name)).convert("RGB")
+    base = name.rsplit(".", 1)[0]
+    widths = [w for w in IMG_WIDTHS if w < im.width] + [im.width]
+    for w in widths:
+        h = round(im.height * w / im.width)
+        im.resize((w, h), Image.LANCZOS).save(os.path.join(OUT, "assets", "img", f"{base}-{w}.webp"), "WEBP", quality=74, method=6)
+    return widths, im.width, im.height
+
+
+def responsive_images(html, page, variants):
+    sizes_for = IMG_SIZES if page + "|0" in IMG_SIZES else {}
+    key_page = page if sizes_for else "/contact/"
+    count = [0]
+
+    def need(m, ow, oh):  # CSS px of image width actually needed, allowing for object-fit: cover
+        w, h, cover = m
+        return round(max(w, h * ow / oh)) if cover and h else w
+
+    def sub(m):
+        tag, name = m.group(0), m.group(1)
+        n = count[0]
+        count[0] += 1
+        if name not in variants:
+            return tag
+        widths, ow, oh = variants[name]
+        base = name.rsplit(".", 1)[0]
+        sz = IMG_SIZES.get(f"{key_page}|{n}") or {"1440": [720, 0, 0], "390": [350, 0, 0]}
+        d, mob = need(sz["1440"], ow, oh), need(sz["390"], ow, oh)
+        desk = "100vw" if d >= 1300 else f"{max(d, 1)}px"
+        sizes = f"(max-width: 760px) {max(1, round(mob / 390 * 100))}vw, {desk}"
+        srcset = ", ".join(f"/assets/img/{base}-{w}.webp {w}w" for w in widths)
+        fallback = min(widths, key=lambda w: abs(w - 960))
+        return tag.replace(f'src="/assets/img/{name}"', f'src="/assets/img/{base}-{fallback}.webp" srcset="{srcset}" sizes="{sizes}"')
+    return re.sub(r'<img [^>]*src="/assets/img/([\w-]+\.jpg)"[^>]*>', sub, html)
 
 
 def split_dc(src):
@@ -337,8 +385,13 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets", "img"))
+    variants = {}
     for f in IMAGES.values():
+        variants[f] = make_webps(f)
+    for f in ("sydney-harbour-branded-coconuts.jpg", "is-coconut-a-nut.jpg", "logo.jpg"):  # og:image, JSON-LD
         shutil.copy(os.path.join(IMG_SRC, f), os.path.join(OUT, "assets", "img", f))
+    shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"), os.path.join(OUT, "assets", "fonts"),
+                    ignore=shutil.ignore_patterns("*.css"))
     logo = Image.open(os.path.join(IMG_SRC, "logo.jpg")).convert("RGB")
     logo.resize((64, 64), Image.LANCZOS).save(os.path.join(OUT, "favicon.png"))
     logo.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.png"))
@@ -397,6 +450,9 @@ def main():
                 fp = os.path.join(root, fn)
                 h = open(fp).read()
                 h2 = h.replace('href="/contact/#quote-form"', 'href="/get-a-quote/"').replace('href="/#enquire-c2"', 'href="/get-a-quote/"')
+                rel = os.path.relpath(root, OUT)
+                page = "/404.html" if fn == "404.html" else ("/" if rel == "." else "/" + rel + "/")
+                h2 = responsive_images(h2, page, variants)
                 if h2 != h:
                     open(fp, "w").write(h2)
 
@@ -438,10 +494,17 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
 AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml
 </IfModule>
 
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+</IfModule>
+
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
 ExpiresByType text/css "access plus 1 week"
 ExpiresByType application/javascript "access plus 1 week"
 ExpiresByType text/html "access plus 0 seconds"
