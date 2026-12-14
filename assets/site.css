@@ -8,6 +8,8 @@ header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
 .tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
 .tbc-burger{display:none}
+#quote-form{scroll-margin-top:100px}
+@media (max-width: 760px){#quote-form{scroll-margin-top:70px}}
 .tbc-empty{display:none;margin:24px 0 0;text-align:center;font-size:17px}
 @media (max-width: 760px){
  header>div{padding:8px 14px!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:0 8px!important}
