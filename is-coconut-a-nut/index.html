@@ -16,9 +16,41 @@
 <meta name="theme-color" content="#34492F">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/BodoniModa.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/BodoniModa-Italic.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Quicksand';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/Quicksand.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+[hidden]{display:none!important}
+.tbc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
+.tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
+.tbc-burger{display:none}
+[id]{scroll-margin-top:96px}
+@media (max-width: 760px){[id]{scroll-margin-top:66px}}
+.tbc-empty{display:none;margin:24px 0 0;text-align:center;font-size:17px}
+@media (max-width: 760px){
+ header>div{padding:8px 14px!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:0 8px!important}
+ header>div>a[aria-label] img{width:38px!important;height:38px!important}
+ header>div>a[aria-label]{gap:8px!important}
+ header>div>a[aria-label] span{font-size:15px!important}
+ header>div>a.cy{margin-left:auto;min-height:38px!important;padding:0 10px!important;font-size:11px!important;letter-spacing:.05em!important}
+ .tbc-burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:38px;padding:0;border:1.5px solid rgba(251,248,239,.55);border-radius:6px;background:none;cursor:pointer}
+ .tbc-burger span{display:block;width:18px;height:1.5px;background:#FBF8EF;transition:transform .25s,opacity .25s}
+ header.tbc-open .tbc-burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+ header.tbc-open .tbc-burger span:nth-child(2){opacity:0}
+ header.tbc-open .tbc-burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+ header nav{display:none!important;order:3;flex:1 1 100%!important;flex-direction:column;align-items:stretch;gap:0!important;margin-top:8px;font-size:13px!important}
+ header.tbc-open nav{display:flex!important}
+ header nav a{padding:14px 0!important;border-top:1px solid rgba(251,248,239,.14)}
+}
+@media (max-width: 370px){header>div>a[aria-label] span{display:none}}
+</style>
 <style>
 body{margin:0;background:#F2EAD8}
 a{color:#5A4634}a:hover{color:#3B2E22}
@@ -39,14 +71,13 @@ input,select,textarea,button{font:inherit}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:280px;gap:16px}@media (max-width: 800px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}}
 .t{border-collapse:separate;border-spacing:0;overflow:clip}.t tbody tr:nth-child(odd) td,.t tbody tr:nth-child(odd) th{background:#F2EAD8}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=523a3a63">
 </head>
 <body>
-<div style="font-family: Jost, system-ui, sans-serif; color: #5A4634; background: #F2EAD8; min-width: 0; overflow-x: hidden">
+<div style="font-family: Quicksand, system-ui, sans-serif; color: #5A4634; background: #F2EAD8; min-width: 0; overflow-x: hidden">
 <header style="position: sticky; top: 0; z-index: 10; background: #34492F">
 <div style="max-width: 1320px; margin: 0 auto; padding: 10px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px">
 <a aria-label="The Branded Coconut, home" href="/" style="flex: 0 0 auto; display: flex; align-items: center; gap: 14px; color: #FBF8EF; text-decoration: none">
-<img alt="" decoding="async" src="/assets/img/logo.jpg" style="width: 60px; height: 60px; border-radius: 50%; background: #FFFFFF; padding: 2px; box-sizing: border-box; object-fit: cover; display: block"/>
+<img alt="" decoding="async" src="/assets/img/logo-360.webp" srcset="/assets/img/logo-240.webp 240w, /assets/img/logo-360.webp 360w" sizes="(max-width: 760px) 10vw, 60px" style="width: 60px; height: 60px; border-radius: 50%; background: #FFFFFF; padding: 2px; box-sizing: border-box; object-fit: cover; display: block"/>
 <span style="font-family: 'Bodoni Moda', serif; font-size: 24px; line-height: 1; white-space: nowrap">The Branded <i style="color: #F1D687">Coconut</i></span>
 </a>
 <nav aria-label="Main" style="flex: 1 1 520px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase">
@@ -64,10 +95,10 @@ input,select,textarea,button{font:inherit}
 <p class="f1" style="margin: 0 0 26px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #4E6A47"><a href="/blog/" style="color: #4E6A47; text-decoration: none">Blog</a> <span aria-hidden="true">/</span> The Coconut Journal</p>
 <h1 class="f2" style="margin: 0 0 28px; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.02em; color: #2E241A">Is Coconut a Nut, Fruit, or Seed? <i style="color: #4E6A47">The Real Answer</i></h1>
 <div class="f3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px">
-<span style="display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px 0 6px; border-radius: 999px; background: #FBF8EF; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase"><img alt="" decoding="async" src="/assets/img/logo.jpg" style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; object-fit: cover"/>The Branded Coconut</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px 0 6px; border-radius: 999px; background: #FBF8EF; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase"><img alt="" decoding="async" src="/assets/img/logo-360.webp" srcset="/assets/img/logo-240.webp 240w, /assets/img/logo-360.webp 360w" sizes="(max-width: 760px) 8vw, 30px" style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; object-fit: cover"/>The Branded Coconut</span>
 <span style="display: inline-flex; align-items: center; white-space: nowrap; min-height: 36px; padding: 0 16px; border-radius: 999px; background: #FBF8EF; color: #5A4634; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase">August 27, 2026</span><span style="display: inline-flex; align-items: center; white-space: nowrap; min-height: 36px; padding: 0 16px; border-radius: 999px; background: #FBF8EF; color: #5A4634; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase">8 min read</span><span style="display: inline-flex; align-items: center; white-space: nowrap; min-height: 36px; padding: 0 16px; border-radius: 999px; background: #FBF8EF; color: #5A4634; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase">8 sections</span></div>
 </div>
-<div class="f4" style="max-width: 1240px; margin: 56px auto 0; border-radius: 36px; overflow: hidden; aspect-ratio: 21 / 9"><img alt="Green coconuts on the palm, titled Is coconut a nut?" decoding="async" src="/assets/img/is-coconut-a-nut.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block"/></div>
+<div class="f4" style="max-width: 1240px; margin: 56px auto 0; border-radius: 36px; overflow: hidden; aspect-ratio: 21 / 9"><img alt="Green coconuts on the palm, titled Is coconut a nut?" decoding="async" src="/assets/img/is-coconut-a-nut-960.webp" srcset="/assets/img/is-coconut-a-nut-240.webp 240w, /assets/img/is-coconut-a-nut-360.webp 360w, /assets/img/is-coconut-a-nut-480.webp 480w, /assets/img/is-coconut-a-nut-720.webp 720w, /assets/img/is-coconut-a-nut-960.webp 960w, /assets/img/is-coconut-a-nut-1024.webp 1024w" sizes="(max-width: 760px) 90vw, 1240px" style="width: 100%; height: 100%; object-fit: cover; display: block"/></div>
 </section>
 <section id="article" style="padding: 56px clamp(20px, 4vw, 56px) 120px; background: #F2EAD8">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
@@ -93,7 +124,7 @@ input,select,textarea,button{font:inherit}
 <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.75">Regulatory bodies further blur the line. The U.S. Food and Drug Administration legally classifies coconut as a tree nut for allergen labeling purposes, even while acknowledging its botanical classification as a drupe. This regulatory choice exists to protect consumers, not to settle the science debate. So when is coconut a nut comes up in a legal or allergy context, the honest answer becomes more nuanced than a simple yes or no.</p>
 <div style="margin: 32px 0; overflow-x: auto; border-radius: 20px"><table class="t" style="width: 100%; min-width: 560px; border-radius: 20px; background: #FFFFFF; font-size: 16px; line-height: 1.5"><thead><tr><th scope="col" style="width: 28%; padding: 16px 18px; text-align: left; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; background: #34492F; color: #FBF8EF">Context</th><th scope="col" style="width: 28%; padding: 16px 18px; text-align: left; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; background: #34492F; color: #FBF8EF">Classification</th><th scope="col" style="width: 44%; padding: 16px 18px; text-align: left; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; background: #34492F; color: #FBF8EF">Reason</th></tr></thead><tbody><tr><th scope="row" style="padding: 16px 18px; text-align: left; font-weight: 500; color: #2E241A">Botanical Science</th><td style="padding: 16px 18px">Drupe (fruit)</td><td style="padding: 16px 18px">Three-layer structure around a single seed</td></tr><tr><th scope="row" style="padding: 16px 18px; text-align: left; font-weight: 500; color: #2E241A">FDA/Allergen Labeling</th><td style="padding: 16px 18px">Tree Nut</td><td style="padding: 16px 18px">Legal precaution for allergy safety</td></tr><tr><th scope="row" style="padding: 16px 18px; text-align: left; font-weight: 500; color: #2E241A">Culinary Use</th><td style="padding: 16px 18px">Nut-like ingredient</td><td style="padding: 16px 18px">Shared texture, flavor, and cooking applications</td></tr><tr><th scope="row" style="padding: 16px 18px; text-align: left; font-weight: 500; color: #2E241A">Everyday Language</th><td style="padding: 16px 18px">“Nut” (common name)</td><td style="padding: 16px 18px">Historical naming convention, not scientific basis</td></tr></tbody></table></div>
 <h2 id="coconut-allergies-nut-or-not" style="margin: 56px 0 18px; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 36px; line-height: 1.1; color: #2E241A">Coconut Allergies: Nut or Not?</h2>
-<div style="margin: 36px 0; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9"><img alt="A green young coconut" decoding="async" loading="lazy" src="/assets/img/green-coconuts.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block"/></div>
+<div style="margin: 36px 0; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9"><img alt="A green young coconut" decoding="async" loading="lazy" src="/assets/img/green-coconuts-960.webp" srcset="/assets/img/green-coconuts-240.webp 240w, /assets/img/green-coconuts-360.webp 360w, /assets/img/green-coconuts-480.webp 480w, /assets/img/green-coconuts-720.webp 720w, /assets/img/green-coconuts-960.webp 960w, /assets/img/green-coconuts-1024.webp 1024w" sizes="(max-width: 760px) 75vw, 761px" style="width: 100%; height: 100%; object-fit: cover; display: block"/></div>
 <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.75">This is where the question is coconut a nut becomes genuinely important rather than just academic trivia. Because the FDA lists coconut as a tree nut on packaging, many consumers assume anyone with a tree nut allergy must automatically avoid coconut too. In reality, research shows that true coconut allergies are quite rare, and most people allergic to tree nuts like almonds or cashews can safely consume coconut without any reaction.</p>
 <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.75">That said, cross-reactivity is not impossible, and a small percentage of individuals with severe tree nut allergies do report reactions to coconut. Because coconut and tree nuts sometimes share manufacturing facilities and processing equipment, cross-contamination risk is a separate concern from a true biological allergy. This is part of why regulators err on the side of caution and keep coconut labeled alongside tree nuts, prioritizing consumer safety over strict botanical correctness.</p>
 <p style="margin: 0 0 20px; font-size: 18px; line-height: 1.75">If you or someone you’re cooking for has a tree nut allergy, the safest approach is medical guidance rather than assumption. A few practical points worth remembering:</p>
@@ -138,7 +169,7 @@ input,select,textarea,button{font:inherit}
 <footer style="padding: 72px clamp(20px, 4vw, 56px) 32px; overflow: hidden">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
 <div style="flex: 1 1 280px; max-width: 360px">
-<img alt="The Branded Coconut logo" decoding="async" loading="lazy" src="/assets/img/logo.jpg" style="width: 96px; height: 96px; border-radius: 50%; background: #FFFFFF; padding: 3px; box-sizing: border-box; object-fit: cover; display: block"/>
+<img alt="The Branded Coconut logo" decoding="async" loading="lazy" src="/assets/img/logo-360.webp" srcset="/assets/img/logo-240.webp 240w, /assets/img/logo-360.webp 360w" sizes="(max-width: 760px) 25vw, 96px" style="width: 96px; height: 96px; border-radius: 50%; background: #FFFFFF; padding: 3px; box-sizing: border-box; object-fit: cover; display: block"/>
 <p style="margin: 22px 0 10px; font-family: 'Bodoni Moda', serif; font-size: 26px; color: #FBF8EF">Your Brand. <i style="color: #F1D687">Our Coconut.</i></p>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #E7DECB">Custom branded fresh coconuts for hotels, restaurants and events.</p>
 </div>
