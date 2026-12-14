@@ -2,104 +2,104 @@
   "v": 3,
   "attachments": {},
   "boards": {
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 4650,
+      "is_interactive": true,
+      "title": "About Us",
+      "w": 1440,
+      "x": 10640,
+      "y": 0
+    },
+    "Blog.dc.html": {
+      "expand": "fill",
+      "h": 3230,
+      "is_interactive": true,
+      "title": "Blog",
+      "w": 1440,
+      "x": 12160,
+      "y": 0
+    },
+    "BlogIsCoconutANut.dc.html": {
+      "expand": "fill",
+      "h": 10350,
+      "is_interactive": true,
+      "title": "Blog post — Is Coconut a Nut?",
+      "w": 1440,
+      "x": 13680,
+      "y": 0
+    },
+    "BlogYoungVsMature.dc.html": {
+      "expand": "fill",
+      "h": 2670,
+      "is_interactive": true,
+      "title": "Blog post — Young vs Mature Coconuts",
+      "w": 1440,
+      "x": 15200,
+      "y": 0
+    },
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 4430,
+      "is_interactive": true,
+      "title": "Contact",
+      "w": 1440,
+      "x": 16720,
+      "y": 0
+    },
     "DirectionC2.dc.html": {
       "expand": "fill",
       "h": 8000,
+      "is_interactive": true,
       "title": "Home",
       "w": 1440,
       "x": 6080,
-      "y": 0,
-      "is_interactive": true
+      "y": 0
     },
     "Events.dc.html": {
-      "x": 7600,
-      "y": 0,
-      "w": 1440,
-      "h": 8070,
+      "expand": "fill",
+      "h": 10930,
+      "is_interactive": true,
       "title": "Events",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Resale.dc.html": {
-      "x": 9120,
-      "y": 0,
       "w": 1440,
-      "h": 8700,
-      "title": "Resale",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "About.dc.html": {
-      "x": 10640,
-      "y": 0,
-      "w": 1440,
-      "h": 4530,
-      "title": "About Us",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Blog.dc.html": {
-      "x": 12160,
-      "y": 0,
-      "w": 1440,
-      "h": 2810,
-      "title": "Blog",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "BlogIsCoconutANut.dc.html": {
-      "x": 13680,
-      "y": 0,
-      "w": 1440,
-      "h": 10510,
-      "title": "Blog post — Is Coconut a Nut?",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "BlogYoungVsMature.dc.html": {
-      "x": 15200,
-      "y": 0,
-      "w": 1440,
-      "h": 2830,
-      "title": "Blog post — Young vs Mature Coconuts",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "Contact.dc.html": {
-      "x": 16720,
-      "y": 0,
-      "w": 1440,
-      "h": 4430,
-      "title": "Contact",
-      "expand": "fill",
-      "is_interactive": true
+      "x": 7600,
+      "y": 0
     },
     "FAQ.dc.html": {
-      "x": 18240,
-      "y": 0,
-      "w": 1440,
-      "h": 5980,
-      "title": "FAQ",
       "expand": "fill",
-      "is_interactive": true
+      "h": 5960,
+      "is_interactive": true,
+      "title": "FAQ",
+      "w": 1440,
+      "x": 18240,
+      "y": 0
     },
     "Privacy.dc.html": {
-      "x": 19760,
-      "y": 0,
-      "w": 1440,
-      "h": 5160,
-      "title": "Privacy Policy",
       "expand": "fill",
-      "is_interactive": true
+      "h": 5190,
+      "is_interactive": true,
+      "title": "Privacy Policy",
+      "w": 1440,
+      "x": 19760,
+      "y": 0
+    },
+    "Resale.dc.html": {
+      "expand": "fill",
+      "h": 8180,
+      "is_interactive": true,
+      "title": "Resale",
+      "w": 1440,
+      "x": 9120,
+      "y": 0
     },
     "Terms.dc.html": {
-      "x": 21280,
-      "y": 0,
-      "w": 1440,
-      "h": 5170,
-      "title": "Terms and Conditions",
       "expand": "fill",
-      "is_interactive": true
+      "h": 5200,
+      "is_interactive": true,
+      "title": "Terms and Conditions",
+      "w": 1440,
+      "x": 21280,
+      "y": 0
     }
   },
   "createdOnFiles": {
