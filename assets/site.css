@@ -1,0 +1,20 @@
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+header nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.tbc-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.tbc-note{grid-column:1/-1;margin:0;padding:14px 18px;border-radius:14px;font-size:15px}
+.tbc-note.ok{background:#E3EBDD;color:#2E3F2A}.tbc-note.err{background:#F6E1D7;color:#7A2E14}
+.tbc-empty{display:none;margin:24px 0 0;text-align:center;font-size:17px}
+@media (max-width: 760px){
+ header>div{padding:8px 16px 0!important;justify-content:space-between!important;gap:6px 12px!important}
+ header>div>a[aria-label] img{width:38px!important;height:38px!important}
+ header>div>a[aria-label]{gap:10px!important}
+ header>div>a[aria-label] span{font-size:16px!important}
+ header>div>a.cy{min-height:38px!important;padding:0 12px!important;font-size:11px!important;letter-spacing:.06em!important}
+ header nav{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;gap:0 20px!important;font-size:12px!important}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{white-space:nowrap;padding:10px 0 12px!important}
+}
+@media (max-width: 370px){header>div>a[aria-label] span{display:none}}
