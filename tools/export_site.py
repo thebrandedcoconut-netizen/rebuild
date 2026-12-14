@@ -296,6 +296,10 @@ def main():
     open(os.path.join(OUT, "assets", "site.css"), "w").write(SITE_CSS)
     open(os.path.join(OUT, "assets", "site.js"), "w").write(SITE_JS)
     open(os.path.join(OUT, "send.php"), "w").write(SEND_PHP)
+    # files copied to the site root as-is (e.g. Google Search Console verification)
+    static = os.path.join(ROOT, "tools", "static")
+    for f in os.listdir(static):
+        shutil.copy(os.path.join(static, f), os.path.join(OUT, f))
 
     org = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "The Branded Coconut",
            "url": DOMAIN + "/", "image": DOMAIN + "/assets/img/logo.jpg", "email": EMAIL, "telephone": "+61 489 239 182",
