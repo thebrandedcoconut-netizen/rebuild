@@ -15,7 +15,7 @@
     }
   }
   // Contact page: show the fields for the chosen reason and send to the matching inbox
-  var reason = document.querySelector('#quote-form select[name="contact_reason"]');
+  var reason = document.querySelector('#quote-form select[name="contact_reason"]');  // contact page and home page
   if (reason) {
     var form = reason.form, routes = {"I have an event": ["event", "Ch90BG2fM"], "I want to sell your product": ["resale", "7VTcqVlJq"], "General Enquiry": ["", "5a7GIhuMu"]};
     var subject = form.querySelector('input[name="_email.subject"]');
@@ -27,7 +27,8 @@
         el.querySelectorAll('input,select,textarea').forEach(function(i){ i.disabled = !on; });
       });
       form.action = 'https://submit-form.com/' + r[1];
-      if (subject) subject.value = 'New enquiry: Contact Us' + (reason.value ? ' (' + reason.value + ')' : '');
+      var name = (form.querySelector('input[name="form_name"]') || {}).value || 'Website';
+      if (subject) subject.value = 'New enquiry: ' + name + (reason.value ? ' (' + reason.value + ')' : '');
     }
     reason.addEventListener('change', sync); sync();
   }
